@@ -117,8 +117,7 @@ function V_history(){
 return `<h1>History</h1>`+(S.history.slice().reverse().map(h=>`<div class="card"><div class="row sp"><h2>${esc(h.name)}</h2><button class="d" onclick="delH('${h.id}')">Delete</button></div><div class="mut">${new Date(h.date).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})} · ${Math.round(h.dur/60)} min · volume ${Math.round(vol(h)).toLocaleString()} ${S.unit}</div>`+
 h.exs.map(e=>`<div style="margin-top:8px"><span class="ex-n">${esc(exn(e.ex))}</span>${e.note?`<div class="mut">${esc(e.note)}</div>`:''}<div class="mut">${e.sets.map(s=>(s.t!='N'?s.t+' ':'')+s.w+'×'+s.r).join(' · ')}</div></div>`).join('')+`</div>`).join('')||'<div class="mut">No workouts yet.</div>');}
 function V_exercises(){const P=prs();
-return `<h1>Exercises</h1><button class="p w" onclick="pick(()=>{})" style="margin-bottom:6px">Browse / create</button>`+MU.map(m=>{const l=S.exercises.filter(e=>e.muscle==m);return l.length?`<h2 style="margin:14px 0 6px">${m}</h2>`+l.map(e=>`<div class="card row sp" style="padding:10px"><span>${esc(e.name)}${P[e.id]?`<div class="mut">Best: ${P[e.id].w}×${P[e.id].r} (est. 1RM ${Math.round(P[e.id].v)})</div>`:''}</span>${e.custom?`<button class="d" onclick="delExercise('${e.id}')">✕</button>`:''}</div>`).join(''):'';}).join('')+
-`<h2 style="margin:20px 0 8px">Settings</h2><div class="card"><div class="row sp"><span>Units</span><select style="width:90px" onchange="S.unit=this.value;save();render()"><option ${S.unit=='lb'?'selected':''}>lb</option><option ${S.unit=='kg'?'selected':''}>kg</option></select></div><div class="row sp" style="margin-top:10px"><span>Rest timer (sec)</span><input type="number" style="width:90px" value="${S.rest}" onchange="S.rest=+this.value||90;save()"></div><div class="row" style="margin-top:10px"><button class="w" onclick="exportD()">Export backup</button><button class="w" onclick="$('imp').click()">Import</button><input id="imp" type="file" accept=".json" style="display:none" onchange="importD(event)"></div></div>`;}
+return `<h1>Exercises</h1><button class="p w" onclick="pick(()=>{})" style="margin-bottom:6px">Browse / create</button>`+MU.map(m=>{const l=S.exercises.filter(e=>e.muscle==m);return l.length?`<h2 style="margin:14px 0 6px">${m}</h2>`+l.map(e=>`<div class="card row sp" style="padding:10px"><span>${esc(e.name)}${P[e.id]?`<div class="mut">Best: ${P[e.id].w}×${P[e.id].r} (est. 1RM ${Math.round(P[e.id].v)})</div>`:''}</span>${e.custom?`<button class="d" onclick="delExercise('${e.id}')">✕</button>`:''}</div>`).join(''):'';}).join('');}
 function render(){$('app').innerHTML=({workout:V_workout,routines:V_routines,history:V_history,exercises:V_exercises})[tab]();
 $('nav').innerHTML=[['workout','🏋️ Workout'],['routines','📋 Routines'],['history','🕘 History'],['exercises','💪 Exercises']].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';ED=null;render()">${t[1]}</button>`).join('');}
 setInterval(()=>{const e=$('el');if(e&&A)e.textContent='Elapsed '+fmt((Date.now()-A.start)/1000);},1000);
@@ -126,5 +125,7 @@ render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 <script src="food.js"></script>
+<script src="weight.js"></script>
+<script src="profile.js"></script>
 <script src="auth.js"></script>
 </body></html>
