@@ -1,9 +1,9 @@
 (function(){
 const g=id=>document.getElementById(id);
 const GROUPS=[
-['activity','🏃','Activity',[['workout','Workout'],['routines','Routines'],['exercises','Exercises'],['steps','Steps & GPS']]],
-['health','❤️','Health',[['food','Food'],['weight','Weight']]],
-['record','📒','Record',[['history','History']]],
+['activity','🏃','Activity',[['workout','Workout'],['routines','Routines'],['exercises','Exercises']]],
+['health','❤️','Health',[['food','Food']]],
+['record','📒','Record',[['history','History'],['weight','Weight'],['steps','Steps & GPS']]],
 ['settings','⚙️','Settings',[['profile','Profile']]]];
 const last={};
 const subOf=()=>tab==='weight'?(window.wtGetMode&&window.wtGetMode()==='activity'?'steps':'weight'):tab;
