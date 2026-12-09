@@ -47,7 +47,8 @@ return `<h1>Body Weight</h1><div class="card"><div class="row"><input id="wd" ty
 <h2 style="margin:16px 0 8px">Entries</h2>`+
 (L.slice().reverse().map((e,k,a)=>{const prev=a[k+1],d=prev?r1(e.w-prev.w):null;return `<div class="card row sp" style="padding:10px"><span><b>${e.w} ${u}</b> ${d===null?'':`<span class="mut">(${d>0?'+':''}${d})</span>`}<div class="mut">${new Date(T(e.d)).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</div></span><button class="d" onclick="wtDel('${e.d}')">✕</button></div>`;}).join('')||'');}
 window.wtMode=m=>{st.mode=m;render();};
-function view(){const tg=`<h1>Progress</h1><div class="row" style="margin-bottom:12px"><button class="w ${st.mode==='weight'?'p':''}" onclick="wtMode('weight')">⚖️ Weight</button><button class="w ${st.mode==='activity'?'p':''}" onclick="wtMode('activity')">👟 Activity</button></div>`;
+window.wtGetMode=()=>st.mode;
+function view(){const tg=`<h1>${st.mode==='activity'?'Steps & GPS':'Body Weight'}</h1>`;
 return tg+(st.mode==='activity'&&window.actView?window.actView():wview().replace('<h1>Body Weight</h1>',''));}
 const orig=render;
 window.render=function(){WT();const isW=tab==='weight';

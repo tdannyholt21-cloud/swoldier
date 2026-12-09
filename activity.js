@@ -74,7 +74,7 @@ const v=days.map(val),goal=m==='steps'?AC().goal:0,hi=Math.max(...v,goal,m==='st
 const W=320,H=170,pl=36,pr=8,pt=8,pb=22,bw=(W-pl-pr)/n,y=x=>pt+(1-x/hi)*(H-pt-pb);
 const fd=d=>new Date(T(d)).toLocaleDateString(undefined,{month:'short',day:'numeric'});
 const lab=x=>m==='steps'?(x>=1000?Math.round(x/100)/10+'k':Math.round(x)):r1(x);
-const tot=v.reduce((a,b)=>a+b,0),days0=v.filter(x=>x>0).length;
+const tot=v.reduce((a,b)=>a+b,0);
 return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block"><line x1="${pl}" y1="${y(0)}" x2="${W-pr}" y2="${y(0)}" stroke="#2a2a33"/>
 ${goal?`<line x1="${pl}" y1="${y(goal)}" x2="${W-pr}" y2="${y(goal)}" stroke="#2ecc71" stroke-dasharray="4 3"/>`:''}
 ${v.map((x,i)=>x>0?`<rect x="${pl+i*bw+bw*0.15}" y="${y(x)}" width="${bw*0.7}" height="${y(0)-y(x)}" rx="2" fill="${m==='steps'&&x>=goal?'#2ecc71':'#4f8cff'}"/>`:'').join('')}
