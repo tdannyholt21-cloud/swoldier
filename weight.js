@@ -5,7 +5,7 @@ const dk=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).pad
 const T=d=>new Date(d+'T12:00:00').getTime();
 const r1=x=>Math.round(x*10)/10;
 const DAY=864e5;
-let st={range:90};
+let st={range:90,mode:'weight'};
 const css=document.createElement('style');
 css.textContent='nav button{font-size:10px!important;padding:8px 0!important;line-height:1.3}.chip{padding:6px 12px;font-size:13px}.chip.on{background:var(--ac)}';
 document.head.appendChild(css);
@@ -31,7 +31,7 @@ ${ix.map(i=>`<circle cx="${x(T(L[i].d))}" cy="${y(L[i].w)}" r="2.8" fill="#8b8b9
 <text x="2" y="${y(hi)+4}" fill="#8b8b98" font-size="10">${Math.round(hi)}</text><text x="2" y="${y(lo)+4}" fill="#8b8b98" font-size="10">${Math.round(lo)}</text>
 <text x="${pl}" y="${H-6}" fill="#8b8b98" font-size="10">${fd(L[ix[0]].d)}</text><text x="${W-pr}" y="${H-6}" fill="#8b8b98" font-size="10" text-anchor="end">${fd(L[ix[ix.length-1]].d)}</text></svg>
 <div class="mut" style="margin-top:6px">Blue line: 7-day average. Gray dots: daily weigh-ins.${goal?' Green dashed: goal.':''}</div>`;}
-function view(){const X=WT(),L=X.log,u=S.unit,tr=trendOf(L),today=dk(Date.now());
+function wview(){const X=WT(),L=X.log,u=S.unit,tr=trendOf(L),today=dk(Date.now());
 let stats='<div class="mut">No weigh-ins yet. Add your first one above.</div>';
 if(L.length){const last=L[L.length-1],ltr=tr[tr.length-1],lt=T(last.d);
 let wk=null;for(let i=L.length-2;i>=0;i--){if(T(L[i].d)<=lt-7*DAY){wk=L[i];break;}}
@@ -46,12 +46,15 @@ return `<h1>Body Weight</h1><div class="card"><div class="row"><input id="wd" ty
 <div class="card row sp"><span>Goal weight (${u})</span><input type="number" inputmode="decimal" step="0.1" style="width:100px" value="${X.goal||''}" placeholder="optional" onchange="wtGoal(this.value)"></div>
 <h2 style="margin:16px 0 8px">Entries</h2>`+
 (L.slice().reverse().map((e,k,a)=>{const prev=a[k+1],d=prev?r1(e.w-prev.w):null;return `<div class="card row sp" style="padding:10px"><span><b>${e.w} ${u}</b> ${d===null?'':`<span class="mut">(${d>0?'+':''}${d})</span>`}<div class="mut">${new Date(T(e.d)).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</div></span><button class="d" onclick="wtDel('${e.d}')">✕</button></div>`;}).join('')||'');}
+window.wtMode=m=>{st.mode=m;render();};
+function view(){const tg=`<h1>Progress</h1><div class="row" style="margin-bottom:12px"><button class="w ${st.mode==='weight'?'p':''}" onclick="wtMode('weight')">⚖️ Weight</button><button class="w ${st.mode==='activity'?'p':''}" onclick="wtMode('activity')">👟 Activity</button></div>`;
+return tg+(st.mode==='activity'&&window.actView?window.actView():wview().replace('<h1>Body Weight</h1>',''));}
 const orig=render;
 window.render=function(){WT();const isW=tab==='weight';
 if(isW){tab='workout';orig();tab='weight';}else orig();
 const nav=g('nav');
-nav.insertAdjacentHTML('beforeend',`<button class="${isW?'on':''}" onclick="tab='weight';ED=null;render()">⚖️ Weight</button>`);
-nav.querySelectorAll('button').forEach(b=>{b.innerHTML=b.textContent.replace(' ','<br>');if(isW&&b.textContent.indexOf('Weight')<0)b.classList.remove('on');});
+nav.insertAdjacentHTML('beforeend',`<button class="${isW?'on':''}" onclick="tab='weight';ED=null;render()">📈 Progress</button>`);
+nav.querySelectorAll('button').forEach(b=>{b.innerHTML=b.textContent.replace(' ','<br>');if(isW&&b.textContent.indexOf('Progress')<0)b.classList.remove('on');});
 if(isW)g('app').innerHTML=view();};
 render();
 })();
